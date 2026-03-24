@@ -1,6 +1,11 @@
+import dynamic from 'next/dynamic';
 import { products } from '@/data/products';
-import ProductDetailClient from '@/components/ProductDetailClient';
 import { notFound } from 'next/navigation';
+
+const ProductDetailClient = dynamic(
+  () => import('@/components/ProductDetailClient'),
+  { ssr: false }
+);
 
 export function generateStaticParams() {
   return products.map((product) => ({ productId: product.id }));
