@@ -1,7 +1,8 @@
-import ProductsClient from '@/components/ProductsClient';
+import dynamic from 'next/dynamic';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+const ProductsClient = dynamic(() => import('@/components/ProductsClient'), {
+  ssr: false,
+});
 
 export const metadata = {
   title: 'Shop CraftHarmony',
