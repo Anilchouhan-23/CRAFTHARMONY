@@ -9,14 +9,14 @@ import { categories, materials, products } from '@/data/products';
 export default function ProductsClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const initialCategory = searchParams.get('category') || 'All';
-  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+  const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedMaterial, setSelectedMaterial] = useState('All Materials');
   const [selectedPrice, setSelectedPrice] = useState('all');
   const [status, setStatus] = useState('loading');
 
   useEffect(() => {
-    setSelectedCategory(searchParams.get('category') || 'All');
+    const category = searchParams?.get?.('category') || 'All';
+    setSelectedCategory(category);
   }, [searchParams]);
 
   useEffect(() => {
